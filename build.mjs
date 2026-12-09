@@ -220,7 +220,6 @@ for (const s of songs) {
 <main class="song">
   <header class="song-head">
     <h1>${esc(s.title)}</h1>
-    <span class="eyebrow">${esc(s.group)}</span>
     ${s.credit ? `<p class="credit">${esc(s.credit)}</p>` : ''}
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
   </header>
