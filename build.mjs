@@ -19,18 +19,20 @@ const BULB = (fill) =>
   `<path d="M-8 22 C-18 22 -23 30 -23 42 C-23 60 -9 92 0 92 C9 92 23 60 23 42 C23 30 18 22 8 22 Z" fill="${fill}"></path>` +
   `<path d="M-10 24 L-10 7 C-10 2 -6 0 0 0 C6 0 10 2 10 7 L10 24 Z" fill="#C4ECE8"></path>` +
   `<path d="M-10 9 L10 7 M-10 15 L10 13 M-10 21 L10 19" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>`;
-const COLORS = ['#E84BA6', '#A3DDD9', '#F5E03A', '#4AA996'];
+const COLORS = ['#D9252E', '#3E9F2C', '#2466D6', '#F27A1C', '#F8C514'];
+// Song numbers on the darker bulbs are white; on orange and yellow they stay dark.
+const NUM_INK = { '#D9252E': '#FFFFFF', '#3E9F2C': '#FFFFFF', '#2466D6': '#FFFFFF' };
 
 const LIGHTS_HOME = `<svg class="lights" viewBox="0 0 760 120" aria-hidden="true">
-  <path d="M0 14 Q47 34 95 20 T190 20 T285 20 T380 20 T475 20 T570 20 T665 20 T760 12" fill="none" stroke="#A3DDD9" stroke-width="3.5" stroke-linecap="round"></path>
+  <path d="M0 14 Q47 34 95 20 T190 20 T285 20 T380 20 T475 20 T570 20 T665 20 T760 12" class="wire" fill="none" stroke="#A3DDD9" stroke-width="3.5" stroke-linecap="round"></path>
   ${[[48, 22, -18], [143, 24, 4], [238, 22, -3], [333, 22, 9], [428, 23, -12], [523, 22, 5], [618, 22, -6], [713, 18, 12]]
-    .map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(0.92)">${BULB(COLORS[i % 4])}</g>`).join('\n  ')}
+    .map(([x, y, r], i) => `<g class="bulb" style="--bulb: ${COLORS[i % COLORS.length]}" transform="translate(${x} ${y}) rotate(${r}) scale(0.92)">${BULB(COLORS[i % COLORS.length])}</g>`).join('\n  ')}
 </svg>`;
 
 const LIGHTS_SONG = `<svg class="lights" viewBox="0 0 380 100" aria-hidden="true">
-  <path d="M0 12 Q47 30 95 18 T190 18 T285 18 T380 10" fill="none" stroke="#A3DDD9" stroke-width="3" stroke-linecap="round"></path>
+  <path d="M0 12 Q47 30 95 18 T190 18 T285 18 T380 10" class="wire" fill="none" stroke="#A3DDD9" stroke-width="3" stroke-linecap="round"></path>
   ${[[48, 20, -16], [143, 21, 5], [238, 20, -4], [333, 16, 10]]
-    .map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(0.8)">${BULB(COLORS[i % 4])}</g>`).join('\n  ')}
+    .map(([x, y, r], i) => `<g class="bulb" style="--bulb: ${COLORS[i % COLORS.length]}" transform="translate(${x} ${y}) rotate(${r}) scale(0.8)">${BULB(COLORS[i % COLORS.length])}</g>`).join('\n  ')}
 </svg>`;
 
 const SUN = `<svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg>`;
@@ -65,9 +67,9 @@ const SITE_NAME = 'Christmas for People Who Like Christmas';
 const TILTS = [-8, 5, -3, 8, -6, 3];
 const card = (s) => {
   const i = s.n - 1;
-  const color = COLORS[i % 4];
+  const color = COLORS[i % COLORS.length];
   return `<li data-title="${esc(s.title)}"><a class="card" href="songs/${s.slug}.html" style="--bulb: ${color}">
-        <svg width="31" height="56" viewBox="-28 -4 56 100" aria-hidden="true"><g transform="rotate(${TILTS[i % 6]} 0 46)"><g transform="rotate(180 0 46)">${BULB(color)}</g><text x="0" y="58" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" font-size="21" fill="#231F20">${s.n}</text></g></svg>
+        <svg width="31" height="56" viewBox="-28 -4 56 100" aria-hidden="true"><g transform="rotate(${TILTS[i % 6]} 0 46)"><g transform="rotate(180 0 46)">${BULB(color)}</g><text x="0" y="58" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" font-size="21" fill="${NUM_INK[color] || '#231F20'}">${s.n}</text></g></svg>
         <span class="title"><span class="visually-hidden">${s.n}. </span>${esc(s.title)}</span>
       </a></li>`;
 };

@@ -136,7 +136,9 @@ a { color: inherit; }
 }
 .card:hover { border-color: var(--line2); transform: translateY(-1px); }
 .card svg { flex: none; overflow: visible; }
-:root[data-theme="dark"] .card svg { filter: drop-shadow(0 0 6px var(--bulb)); }
+:root[data-theme="dark"] .card svg { filter: drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 12px var(--bulb)); }
+:root[data-theme="dark"] .lights .bulb { filter: drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 12px var(--bulb)); }
+:root[data-theme="dark"] .lights .wire { stroke: #4A5A52; }
 .card .title { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.25; }
 
 .no-match { margin: 0; font-size: 18px; color: var(--muted); }
