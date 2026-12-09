@@ -8,23 +8,6 @@
     } catch (e) { return null; }
   }
 
-  // Theme toggle
-  var themeBtn = document.querySelector('.theme-btn');
-  function syncTheme() {
-    if (!themeBtn) return;
-    var dark = root.dataset.theme === 'dark';
-    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  if (themeBtn) {
-    syncTheme();
-    themeBtn.addEventListener('click', function () {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      store('c4p-theme', root.dataset.theme);
-      syncTheme();
-    });
-  }
-
   // Theme buttons in the settings panel
   var themeSet = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
   function syncThemeSet() {

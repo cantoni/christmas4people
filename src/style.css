@@ -80,17 +80,13 @@ a { color: inherit; }
   border-radius: 999px; border: 1.5px solid var(--line2);
   background: var(--surface); color: var(--text); cursor: pointer;
 }
-.theme-btn .sun { display: none; }
-:root[data-theme="dark"] .theme-btn .sun { display: block; }
-:root[data-theme="dark"] .theme-btn .moon { display: none; }
 
 .lights { display: block; width: 100%; height: auto; overflow: visible; filter: var(--glow); }
 
 /* ---------- Home ---------- */
-.home-header { display: flex; justify-content: flex-end; padding-top: 16px; padding-bottom: 16px; }
 
 .hero {
-  padding-top: clamp(24px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px);
+  padding-top: clamp(48px, 10vw, 120px); padding-bottom: clamp(40px, 6vw, 72px);
   display: flex; flex-direction: column; align-items: center; text-align: center;
   gap: clamp(16px, 3vw, 28px);
 }
@@ -140,6 +136,8 @@ a { color: inherit; }
 :root[data-theme="dark"] .lights .bulb { filter: drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 12px var(--bulb)); }
 :root[data-theme="dark"] .lights .wire { stroke: #4A5A52; }
 .card .title { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.25; }
+:root[data-size="1"] .card .title { font-size: 21px; }
+:root[data-size="2"] .card .title { font-size: 24px; }
 
 .no-match { margin: 0; font-size: 18px; color: var(--muted); }
 
@@ -147,7 +145,7 @@ a { color: inherit; }
   padding-top: 40px; padding-bottom: 56px;
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
-.home-footer span { font-family: var(--fancy); font-size: 22px; color: var(--red); }
+.home-footer .merry { font-family: var(--fancy); font-size: 22px; color: var(--red); }
 .home-footer .pdf-link { margin-top: 10px; font-size: 14px; color: var(--muted); text-underline-offset: 3px; }
 .home-footer .pdf-link:hover { color: var(--text); }
 
@@ -178,6 +176,15 @@ a { color: inherit; }
   display: flex; flex-direction: column;
 }
 .settings-panel[hidden] { display: none; }
+/* Home: labelled pill in the footer; the panel opens above it, centred. */
+.settings-btn.settings-pill {
+  width: auto; height: auto; min-height: 44px; gap: 8px; padding: 0 18px 0 14px;
+  color: var(--muted); cursor: pointer; box-shadow: none;
+  font-family: var(--sans); font-size: 14px;
+}
+.settings-btn.settings-pill:hover, .settings-btn.settings-pill[aria-expanded="true"] { color: var(--text); }
+.home-settings { margin-top: 16px; }
+.home-settings .settings-panel { top: auto; bottom: 52px; left: 50%; right: auto; transform: translateX(-50%); z-index: 3; text-align: left; }
 .setting {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 8px 0; border-bottom: 1px solid var(--line);

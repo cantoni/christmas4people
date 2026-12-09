@@ -13,6 +13,9 @@ copyFileSync('src/style.css', `${OUT}/assets/style.css`);
 copyFileSync('src/app.js', `${OUT}/assets/app.js`);
 const PDF = 'christmas-songbook-2026.pdf';
 copyFileSync(`src/${PDF}`, `${OUT}/${PDF}`);
+// Social preview card; regenerate with `node tools/og-card.mjs`.
+copyFileSync('src/og.png', `${OUT}/og.png`);
+const SITE_URL = 'https://christmas4people.com';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -37,9 +40,32 @@ const LIGHTS_SONG = `<svg class="lights" viewBox="0 0 380 100" aria-hidden="true
     .map(([x, y, r], i) => `<g class="bulb" style="--bulb: ${COLORS[i % COLORS.length]}" transform="translate(${x} ${y}) rotate(${r}) scale(0.8)">${BULB(COLORS[i % COLORS.length])}</g>`).join('\n  ')}
 </svg>`;
 
-const SUN = `<svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg>`;
-const MOON = `<svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg>`;
-const THEME_BTN = `<button type="button" class="icon-btn theme-btn" aria-label="Switch to dark mode" aria-pressed="false">${MOON}${SUN}</button>`;
+const SETTINGS_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="10" cy="17" r="2.2"></circle></svg>`;
+// Same panel on every page; choices are saved and apply site-wide.
+const SETTINGS_PANEL = `<div class="settings-panel" id="settings-panel" role="group" aria-label="Settings" hidden>
+  <div class="setting">
+    <span class="setting-label" id="lbl-chords">Chords</span>
+    <button type="button" class="chords-btn" aria-pressed="false" aria-labelledby="lbl-chords">
+      <span class="track" aria-hidden="true"><span class="knob"></span></span>
+    </button>
+  </div>
+  <div class="setting">
+    <span class="setting-label">Text size</span>
+    <div class="size-group" role="group" aria-label="Text size">
+      <button type="button" data-size-step="-1" aria-label="Smaller text">A−</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-size-step="1" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+  <div class="setting">
+    <span class="setting-label">Theme</span>
+    <div class="size-group theme-group" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</div>`;
 
 const FAVICON = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -4 56 100">${BULB('#D7262E')}</svg>`
@@ -48,13 +74,24 @@ const FAVICON = `data:image/svg+xml,${encodeURIComponent(
 // Applies saved preferences before first paint so nothing flashes.
 const PREFS = `<script>(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=g('c4p-theme');r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.chords=g('c4p-chords')||'off';r.dataset.size=g('c4p-size')||'0';})();</script>`;
 
-const head = ({ title, description, base }) => `<!doctype html>
+const head = ({ title, description, base, path }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE_URL}/${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${SITE_URL}/${path}">
+<meta property="og:image" content="${SITE_URL}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christmas for People Who Like Christmas, with a string of colored lights">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${FAVICON}">
 ${PREFS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,12 +125,8 @@ const groupsHtml = groupNames.map((g) => {
     </section>`;
 }).join('\n    ');
 
-writeFileSync(`${OUT}/index.html`, `${head({ title: `${SITE_NAME} — Songbook`, description: `Lyrics and chords for ${TOTAL} Christmas songs and carols.`, base: '' })}
+writeFileSync(`${OUT}/index.html`, `${head({ title: `${SITE_NAME} — Songbook`, description: `Lyrics and chords for ${TOTAL} Christmas songs and carols.`, base: '', path: '' })}
 <body>
-<header class="wrap home-header">
-  ${THEME_BTN}
-</header>
-
 <main>
   <section class="wrap hero" id="top">
     <h1>
@@ -122,7 +155,13 @@ writeFileSync(`${OUT}/index.html`, `${head({ title: `${SITE_NAME} — Songbook`,
 </main>
 
 <footer class="wrap home-footer">
-  <span>Merry Christmas</span>
+  <span class="merry">Merry Christmas</span>
+  <div class="settings home-settings">
+    <button type="button" class="settings-btn settings-pill" aria-expanded="false" aria-controls="settings-panel">
+      ${SETTINGS_ICON}<span>Chords, text size, and dark mode</span>
+    </button>
+    ${SETTINGS_PANEL}
+  </div>
   <a class="pdf-link" href="${PDF}" download>Download songs as PDF</a>
 </footer>
 <script src="assets/app.js"></script>
@@ -183,7 +222,7 @@ for (const s of songs) {
       ${sec.items.map(itemHtml).join('\n      ')}
     </section>`).join('\n    ');
 
-  writeFileSync(`${OUT}/songs/${s.slug}.html`, `${head({ title: `${s.title} — ${SITE_NAME}`, description: desc, base: '../' })}
+  writeFileSync(`${OUT}/songs/${s.slug}.html`, `${head({ title: `${s.title} — ${SITE_NAME}`, description: desc, base: '../', path: `songs/${s.slug}.html` })}
 <body>
 <div class="float-bar">
   <div class="float-inner">
@@ -192,32 +231,9 @@ for (const s of songs) {
     </a>
     <div class="settings">
       <button type="button" class="icon-btn settings-btn" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="10" cy="17" r="2.2"></circle></svg>
+        ${SETTINGS_ICON}
       </button>
-      <div class="settings-panel" id="settings-panel" role="group" aria-label="Settings" hidden>
-        <div class="setting">
-          <span class="setting-label" id="lbl-chords">Chords</span>
-          <button type="button" class="chords-btn" aria-pressed="false" aria-labelledby="lbl-chords">
-            <span class="track" aria-hidden="true"><span class="knob"></span></span>
-          </button>
-        </div>
-        <div class="setting">
-          <span class="setting-label">Text size</span>
-          <div class="size-group" role="group" aria-label="Text size">
-            <button type="button" data-size-step="-1" aria-label="Smaller text">A−</button>
-            <span class="sep" aria-hidden="true"></span>
-            <button type="button" data-size-step="1" aria-label="Larger text">A+</button>
-          </div>
-        </div>
-        <div class="setting">
-          <span class="setting-label">Theme</span>
-          <div class="size-group theme-group" role="group" aria-label="Theme">
-            <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
-            <span class="sep" aria-hidden="true"></span>
-            <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-          </div>
-        </div>
-      </div>
+${SETTINGS_PANEL}
     </div>
   </div>
 </div>

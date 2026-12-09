@@ -7,13 +7,22 @@ A static songbook website: a home page with all 44 songs and a page for each son
 - `site/`: the built website. Upload this folder to any static host.
 - `data/songs.json`: song content (titles, credits, keys, sections, lyrics, chord positions). Edit this file to fix a lyric or a chord.
 - `src/style.css`, `src/app.js`: styles and the small script for dark mode, the chords toggle, text size and search.
+- `src/christmas-songbook-2026.pdf`, `src/og.png`: the downloadable PDF and the social preview card, copied into `site/` as is.
 - `build.mjs`: generates `site/` from the data and `src/`.
-- `tools/`: one-off scripts that pulled the songs out of `songbook.docx`.
+- `tools/`: one-off scripts that pulled the songs out of `songbook.docx`, and `og-card.mjs`, which renders the preview card.
 
 ## Build
 
 ```bash
 node build.mjs
+```
+
+## Social preview card
+
+`src/og.png` (1200×630) is the image shown when a link to the site is shared in Messages, X, Slack and so on. To regenerate it after changing the title or song count (needs Chrome or Brave):
+
+```bash
+node tools/og-card.mjs
 ```
 
 ## Preview
