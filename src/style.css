@@ -148,6 +148,8 @@ a { color: inherit; }
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .home-footer span { font-family: var(--fancy); font-size: 22px; color: var(--red); }
+.home-footer .pdf-link { margin-top: 10px; font-size: 14px; color: var(--muted); text-underline-offset: 3px; }
+.home-footer .pdf-link:hover { color: var(--text); }
 
 /* ---------- Song page ---------- */
 /* Bulb (home) and settings sit in the top corners and scroll away with the title. */

@@ -11,6 +11,8 @@ mkdirSync(`${OUT}/songs`, { recursive: true });
 mkdirSync(`${OUT}/assets`, { recursive: true });
 copyFileSync('src/style.css', `${OUT}/assets/style.css`);
 copyFileSync('src/app.js', `${OUT}/assets/app.js`);
+const PDF = 'christmas-songbook-2026.pdf';
+copyFileSync(`src/${PDF}`, `${OUT}/${PDF}`);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -121,6 +123,7 @@ writeFileSync(`${OUT}/index.html`, `${head({ title: `${SITE_NAME} — Songbook`,
 
 <footer class="wrap home-footer">
   <span>Merry Christmas</span>
+  <a class="pdf-link" href="${PDF}" download>Download songs as PDF</a>
 </footer>
 <script src="assets/app.js"></script>
 </body>
