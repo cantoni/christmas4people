@@ -1,6 +1,6 @@
 # Christmas for People Who Like Christmas
 
-A static songbook website: a home page with all 44 songs and a page for each song, with lyrics and chords.
+A static songbook website: a home page with all 45 songs and a page for each song, with lyrics and chords.
 
 ## Layout
 
