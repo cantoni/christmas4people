@@ -81,12 +81,36 @@ a { color: inherit; }
   background: var(--surface); color: var(--text); cursor: pointer;
 }
 
-.lights { display: block; width: 100%; height: auto; overflow: visible; filter: var(--glow); }
+.lights { display: block; width: 100%; height: auto; overflow: visible; }
+.lights-top { height: 140px; }
+
+/* String of lights. Unlit bulbs sit underneath; the lit layer fades on and off over them.
+   Light mode: unlit = darker glass. Dark mode: unlit = dim glass, lit bulbs glow. */
+.lights .shade { opacity: 0.5; }
+.lights .glow { opacity: 0; }
+:root[data-theme="dark"] .lights .unlit { opacity: 0.3; }
+:root[data-theme="dark"] .lights .shade { opacity: 0; }
+:root[data-theme="dark"] .lights .glow { opacity: 0.95; }
+.lights .lit { animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+:root[data-twinkle="off"] .lights .lit { animation: none !important; }
+
+/* Twinkle: lit for 3-6 s (varies by bulb), fade out 0.4 s, off 0.5 s, fade in 0.4 s.
+   Percentages come from those times; keep in step with LIT_SECONDS in build.mjs. */
+@keyframes tw0 { 0%, 73.5%, 100% { opacity: 1; } 81.6%, 91.8% { opacity: 0; } }
+@keyframes tw1 { 0%, 79.0%, 100% { opacity: 1; } 85.5%, 93.5% { opacity: 0; } }
+@keyframes tw2 { 0%, 69.8%, 100% { opacity: 1; } 79.1%, 90.7% { opacity: 0; } }
+@keyframes tw3 { 0%, 81.4%, 100% { opacity: 1; } 87.1%, 94.3% { opacity: 0; } }
+@keyframes tw4 { 0%, 76.8%, 100% { opacity: 1; } 83.9%, 92.9% { opacity: 0; } }
+@keyframes tw5 { 0%, 71.7%, 100% { opacity: 1; } 80.4%, 91.3% { opacity: 0; } }
+@keyframes tw6 { 0%, 82.2%, 100% { opacity: 1; } 87.7%, 94.5% { opacity: 0; } }
+@keyframes tw7 { 0%, 75.5%, 100% { opacity: 1; } 83.0%, 92.5% { opacity: 0; } }
+@keyframes tw8 { 0%, 80.3%, 100% { opacity: 1; } 86.4%, 93.9% { opacity: 0; } }
+@keyframes tw9 { 0%, 78.0%, 100% { opacity: 1; } 84.7%, 93.2% { opacity: 0; } }
 
 /* ---------- Home ---------- */
 
 .hero {
-  padding-top: clamp(48px, 10vw, 120px); padding-bottom: clamp(40px, 6vw, 72px);
+  padding-top: clamp(24px, 5vw, 56px); padding-bottom: clamp(40px, 6vw, 72px);
   display: flex; flex-direction: column; align-items: center; text-align: center;
   gap: clamp(16px, 3vw, 28px);
 }
@@ -97,7 +121,6 @@ a { color: inherit; }
 .hero h1 span { font-family: var(--fancy); }
 .hero .big { font-size: clamp(46px, 11vw, 128px); color: var(--red); letter-spacing: 0.03em; }
 .hero .small { font-size: clamp(17px, 2.8vw, 30px); color: var(--green); }
-.hero .lights { max-width: 760px; }
 
 .songs { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .songs > .wrap {
@@ -133,8 +156,6 @@ a { color: inherit; }
 .card:hover { border-color: var(--line2); transform: translateY(-1px); }
 .card svg { flex: none; overflow: visible; }
 :root[data-theme="dark"] .card svg { filter: drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 12px var(--bulb)); }
-:root[data-theme="dark"] .lights .bulb { filter: drop-shadow(0 0 3px var(--bulb)) drop-shadow(0 0 12px var(--bulb)); }
-:root[data-theme="dark"] .lights .wire { stroke: #4A5A52; }
 .card .title { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.25; }
 :root[data-size="1"] .card .title { font-size: 21px; }
 :root[data-size="2"] .card .title { font-size: 24px; }
@@ -255,8 +276,14 @@ a { color: inherit; }
 :root[data-chords="off"] .ch,
 :root[data-chords="off"] .chord-chip,
 :root[data-chords="off"] .ln.chords-only { display: none; }
-:root[data-chords="off"] .track { background: var(--track-off); }
-:root[data-chords="off"] .knob { left: 3px; }
+:root[data-chords="off"] .chords-btn .track,
+:root[data-twinkle="off"] .twinkle-btn .track { background: var(--track-off); }
+:root[data-chords="off"] .chords-btn .knob,
+:root[data-twinkle="off"] .twinkle-btn .knob { left: 3px; }
+.twinkle-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 56px; min-height: 44px; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+}
 
 .pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 16px; }
 .pager a {
@@ -270,10 +297,11 @@ a { color: inherit; }
 .pager .name { font-family: var(--display); font-weight: 600; font-size: 20px; }
 
 .song-footer { max-width: 760px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 32px) 48px; display: flex; justify-content: center; }
-.song-footer .lights { max-width: 380px; }
+.song-footer .lights { max-width: 400px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .lights .lit { animation: none !important; }
 }
 
 @media print {

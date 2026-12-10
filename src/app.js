@@ -55,6 +55,20 @@
     });
   }
 
+  // Twinkling lights toggle
+  var twinkleBtn = document.querySelector('.twinkle-btn');
+  if (twinkleBtn) {
+    var syncTwinkle = function () {
+      twinkleBtn.setAttribute('aria-pressed', root.dataset.twinkle === 'off' ? 'false' : 'true');
+    };
+    syncTwinkle();
+    twinkleBtn.addEventListener('click', function () {
+      root.dataset.twinkle = root.dataset.twinkle === 'off' ? 'on' : 'off';
+      store('c4p-twinkle', root.dataset.twinkle);
+      syncTwinkle();
+    });
+  }
+
   // Text size
   var smaller = document.querySelector('[data-size-step="-1"]');
   var larger = document.querySelector('[data-size-step="1"]');

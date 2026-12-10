@@ -28,16 +28,49 @@ const COLORS = ['#D9252E', '#3E9F2C', '#2466D6', '#F27A1C', '#F8C514'];
 // Song numbers on the darker bulbs are white; on orange and yellow they stay dark.
 const NUM_INK = { '#D9252E': '#FFFFFF', '#3E9F2C': '#FFFFFF', '#2466D6': '#FFFFFF' };
 
-const LIGHTS_HOME = `<svg class="lights" viewBox="0 0 760 120" aria-hidden="true">
-  <path d="M0 14 Q47 34 95 20 T190 20 T285 20 T380 20 T475 20 T570 20 T665 20 T760 12" class="wire" fill="none" stroke="#A3DDD9" stroke-width="3.5" stroke-linecap="round"></path>
-  ${[[48, 22, -18], [143, 24, 4], [238, 22, -3], [333, 22, 9], [428, 23, -12], [523, 22, 5], [618, 22, -6], [713, 18, 12]]
-    .map(([x, y, r], i) => `<g class="bulb" style="--bulb: ${COLORS[i % COLORS.length]}" transform="translate(${x} ${y}) rotate(${r}) scale(0.92)">${BULB(COLORS[i % COLORS.length])}</g>`).join('\n  ')}
+// String of lights: one gently wavy green wire, bulbs clipped on in green sockets.
+// Each bulb twinkles: lit for a time that varies by bulb (3-6 s), then a 0.4 s fade,
+// 0.5 s off and 0.4 s fade back (the @keyframes tw0-tw9 in style.css).
+const GLASS = 'M-8 22 C-18 22 -23 30 -23 42 C-23 60 -9 92 0 92 C9 92 23 60 23 42 C23 30 18 22 8 22 Z';
+const SOCKET =
+  `<path d="M-12 -2 C-12 -8 -7 -10 0 -10 C7 -10 12 -8 12 -2 L12 24 C12 27 10 29 7 29 L-7 29 C-10 29 -12 27 -12 24 Z" fill="#2E7A55"></path>` +
+  `<path d="M-6 -9 C-6 -14 -3 -15 0 -15 C3 -15 6 -14 6 -9 Z" fill="#1C5539"></path>` +
+  `<path d="M-12 21 L12 21 L12 24 C12 27 10 29 7 29 L-7 29 C-10 29 -12 27 -12 24 Z" fill="#1C5539"></path>` +
+  `<path d="M-12 1 L12 1" stroke="#1C5539" stroke-width="2" opacity="0.55"></path>` +
+  `<path d="M-6 -4 L-6 17" stroke="#8FD1AE" stroke-width="2.4" stroke-linecap="round" opacity="0.5"></path>`;
+const LIT_SECONDS = [3.6, 4.9, 3.0, 5.7, 4.3, 3.3, 6.0, 4.0, 5.3, 4.6]; // keep in step with @keyframes tw0-tw9
+const FADE = 0.4, OFF = 0.5;
+const STRING_TILTS = [-4, 3, -2, 5, -5, 2, -3, 4];
+const glass = (cls, fill, extra = '') => `<path class="${cls}" d="${GLASS}" transform="translate(0 4)" fill="${fill}"${extra}></path>`;
+const lightString = (count) => {
+  const half = 80, base = 24, amp = 14;
+  let wire = `M0 ${base}`;
+  const bulbs = [];
+  for (let i = 0; i < count; i++) {
+    wire += ` Q${i * half + half / 2} ${base + (i % 2 ? -amp : amp)} ${(i + 1) * half} ${base}`;
+    const color = COLORS[i % COLORS.length];
+    const j = i % LIT_SECONDS.length;
+    const cycle = +(LIT_SECONDS[j] + 2 * FADE + OFF).toFixed(2);
+    const delay = -+((i * 1.37) % cycle).toFixed(2);
+    bulbs.push(`<g transform="translate(${i * half + half / 2} ${base + (i % 2 ? -amp / 2 : amp / 2)}) rotate(${STRING_TILTS[i % STRING_TILTS.length]}) scale(0.78)">` +
+      glass('unlit', color) + glass('shade', '#1B1F1D') +
+      `<g class="lit" style="animation-name: tw${j}; animation-duration: ${cycle}s; animation-delay: ${delay}s">` +
+      glass('glow', color, ' filter="url(#bulb-glow)"') + glass('glass', color) + `</g>` +
+      SOCKET + `</g>`);
+  }
+  return `<defs><filter id="bulb-glow" x="-80%" y="-60%" width="260%" height="220%"><feGaussianBlur stdDeviation="8"></feGaussianBlur></filter></defs>
+  <path class="wire" d="${wire}" fill="none" stroke="#2B6E4D" stroke-width="3.5" stroke-linecap="round"></path>
+  ${bulbs.join('\n  ')}`;
+};
+
+// Home: full width along the top of the page. "slice" keeps the bulbs the same size
+// on every screen; narrow screens show less of the string.
+const LIGHTS_TOP = `<svg class="lights lights-top" viewBox="0 0 1920 140" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  ${lightString(24)}
 </svg>`;
 
-const LIGHTS_SONG = `<svg class="lights" viewBox="0 0 380 100" aria-hidden="true">
-  <path d="M0 12 Q47 30 95 18 T190 18 T285 18 T380 10" class="wire" fill="none" stroke="#A3DDD9" stroke-width="3" stroke-linecap="round"></path>
-  ${[[48, 20, -16], [143, 21, 5], [238, 20, -4], [333, 16, 10]]
-    .map(([x, y, r], i) => `<g class="bulb" style="--bulb: ${COLORS[i % COLORS.length]}" transform="translate(${x} ${y}) rotate(${r}) scale(0.8)">${BULB(COLORS[i % COLORS.length])}</g>`).join('\n  ')}
+const LIGHTS_SONG = `<svg class="lights" viewBox="0 0 400 112" aria-hidden="true">
+  ${lightString(5)}
 </svg>`;
 
 const SETTINGS_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="10" cy="17" r="2.2"></circle></svg>`;
@@ -65,6 +98,12 @@ const SETTINGS_PANEL = `<div class="settings-panel" id="settings-panel" role="gr
       <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
     </div>
   </div>
+  <div class="setting">
+    <span class="setting-label" id="lbl-twinkle">Twinkling lights</span>
+    <button type="button" class="twinkle-btn" aria-pressed="true" aria-labelledby="lbl-twinkle">
+      <span class="track" aria-hidden="true"><span class="knob"></span></span>
+    </button>
+  </div>
 </div>`;
 
 const FAVICON = `data:image/svg+xml,${encodeURIComponent(
@@ -72,7 +111,7 @@ const FAVICON = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 // Applies saved preferences before first paint so nothing flashes.
-const PREFS = `<script>(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=g('c4p-theme');r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.chords=g('c4p-chords')||'off';r.dataset.size=g('c4p-size')||'0';})();</script>`;
+const PREFS = `<script>(function(){var r=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=g('c4p-theme');r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.chords=g('c4p-chords')||'off';r.dataset.size=g('c4p-size')||'0';r.dataset.twinkle=g('c4p-twinkle')||'on';})();</script>`;
 
 const head = ({ title, description, base, path }) => `<!doctype html>
 <html lang="en">
@@ -127,6 +166,7 @@ const groupsHtml = groupNames.map((g) => {
 
 writeFileSync(`${OUT}/index.html`, `${head({ title: `${SITE_NAME} — Songbook`, description: `Lyrics and chords for ${TOTAL} Christmas songs and carols.`, base: '', path: '' })}
 <body>
+${LIGHTS_TOP}
 <main>
   <section class="wrap hero" id="top">
     <h1>
@@ -134,7 +174,6 @@ writeFileSync(`${OUT}/index.html`, `${head({ title: `${SITE_NAME} — Songbook`,
       <span class="small">For People Who Like</span>
       <span class="big">CHRISTMAS</span>
     </h1>
-    ${LIGHTS_HOME}
   </section>
 
   <section class="songs" id="songs" aria-labelledby="songs-title">
