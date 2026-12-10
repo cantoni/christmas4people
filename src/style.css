@@ -82,7 +82,7 @@ a { color: inherit; }
 }
 
 .lights { display: block; width: 100%; height: auto; overflow: visible; }
-.lights-top { height: 140px; }
+.lights-top { height: 140px; margin-top: 40px; }
 
 /* String of lights. Unlit bulbs sit underneath; the lit layer fades on and off over them.
    Light mode: unlit = darker glass. Dark mode: unlit = dim glass, lit bulbs glow. */
