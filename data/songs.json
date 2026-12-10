@@ -19727,6 +19727,438 @@
  },
  {
   "n": 41,
+  "slug": "here-we-come-a-wassailing",
+  "title": "Here We Come A-wassailing",
+  "credit": "Traditional English, 19th century",
+  "group": "Carols",
+  "chips": [
+   "Key of G"
+  ],
+  "chordList": [
+   "G",
+   "D7",
+   "C",
+   "Am",
+   "E7"
+  ],
+  "sections": [
+   {
+    "label": "",
+    "items": [
+     {
+      "cue": "Sing the chorus after each verse. The verses lilt in 6/8; the chorus switches to a steady 4/4."
+     }
+    ]
+   },
+   {
+    "label": "Verse 1",
+    "items": [
+     {
+      "chords": [
+       [
+        0,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "Here we come a-wassailing"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        1,
+        "D7"
+       ],
+       [
+        20,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "Among the leaves so green;"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "C"
+       ],
+       [
+        8,
+        "G"
+       ],
+       [
+        15,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "Here we come a-wand’ring,"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "Am"
+       ],
+       [
+        14,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "So fair to be seen."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Chorus",
+    "items": [
+     {
+      "chords": [
+       [
+        0,
+        "G"
+       ],
+       [
+        9,
+        "C"
+       ],
+       [
+        21,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "Love and joy come to you,"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        4,
+        "D7"
+       ],
+       [
+        16,
+        "G"
+       ],
+       [
+        24,
+        "C"
+       ],
+       [
+        29,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "And to you your wassail too, "
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "D7"
+       ],
+       [
+        14,
+        "G"
+       ],
+       [
+        22,
+        "E7"
+       ],
+       [
+        27,
+        "Am"
+       ],
+       [
+        33,
+        "D7"
+       ],
+       [
+        43,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "And God bless you and send you a happy New Year,"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        4,
+        "G"
+       ],
+       [
+        13,
+        "E7"
+       ],
+       [
+        19,
+        "Am"
+       ],
+       [
+        25,
+        "D7"
+       ],
+       [
+        29,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "And God send you a happy New Year."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Verse 2",
+    "items": [
+     {
+      "chords": [
+       [
+        0,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "We are not daily beggars"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        5,
+        "D7"
+       ],
+       [
+        22,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "That beg from door to door;"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "C"
+       ],
+       [
+        11,
+        "G"
+       ],
+       [
+        23,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "But we are neighbours’ children,"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "Am"
+       ],
+       [
+        21,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "Whom you have seen before."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Verse 3",
+    "items": [
+     {
+      "chords": [
+       [
+        0,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "God bless the master of this house,"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        4,
+        "D7"
+       ],
+       [
+        22,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "Likewise the mistress too,"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "C"
+       ],
+       [
+        12,
+        "G"
+       ],
+       [
+        19,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "And all the little children"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "Am"
+       ],
+       [
+        21,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "That round the table go."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Verse 4",
+    "items": [
+     {
+      "chords": [
+       [
+        0,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "And all your kin and kinsfolk"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        5,
+        "D7"
+       ],
+       [
+        24,
+        "G"
+       ]
+      ],
+      "lyric": [
+       [
+        "That dwell both far and near;"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "C"
+       ],
+       [
+        14,
+        "G"
+       ],
+       [
+        20,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "We wish you a merry Christmas"
+       ]
+      ]
+     },
+     {
+      "chords": [
+       [
+        0,
+        "Am"
+       ],
+       [
+        16,
+        "D7"
+       ]
+      ],
+      "lyric": [
+       [
+        "And a happy New Year."
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 42,
   "slug": "auld-lang-syne",
   "title": "Auld Lang Syne",
   "credit": "Traditional Scottish / Robert Burns",
@@ -19994,7 +20426,7 @@
   ]
  },
  {
-  "n": 42,
+  "n": 43,
   "slug": "shine-a-thousand-candles-bright",
   "title": "Shine a Thousand Candles Bright",
   "credit": "Emmy Köhler, original Swedish words and music",
@@ -20415,7 +20847,7 @@
   ]
  },
  {
-  "n": 43,
+  "n": 44,
   "slug": "pepparkakor-song",
   "title": "Pepparkakor Song",
   "credit": "Words by Astrid Forsell-Gullstrand, music by Alice Tegnér",
@@ -20645,7 +21077,7 @@
   ]
  },
  {
-  "n": 44,
+  "n": 45,
   "slug": "goder-afton",
   "title": "Goder Afton",
   "credit": "Traditional Swedish",
